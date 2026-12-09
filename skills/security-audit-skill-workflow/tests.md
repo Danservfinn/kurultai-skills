@@ -1,0 +1,10 @@
+# Tests — Manual Checklist
+
+1. **Install**: `ls "$SKILLS/security-audit/SKILL.md"` succeeds after Step 1, and a new harness session lists `security-audit` among its skills.
+2. **Planning works**: `node ~/src/security-audit-skill/advise.cjs --repo <repo>` exits 0 and prints a step list, agent count, and cost/time estimate; no agents were started before user approval.
+3. **Units and packets**: after Step 3, the output directory contains one review packet per unit, each ~12 files; `plan-units.cjs` prints no symlink/uncommitted-change warning (if it does, the skill dir changed mid-audit — re-copy with `cp -rL`).
+4. **Reviewer pass is real**: at least one sub-agent pass ran (check harness session logs / agent transcripts); each reviewer returned a JSON object that `merge-units.cjs` accepted; a finding that failed schema validation was rejected with an error, not silently included.
+5. **Merged outputs exist and are valid JSON**: `python3 -m json.tool <out>/findings.json` and `<out>/final.json` both parse; `baseline.json` lists content ids for the reviewed files; `FINAL-REPORT.md` has the four sections (findings, primitives, facts for owners, refuted items) and its header states which steps ran and which did not.
+6. **Second check changed verdicts**: at least one finding in `final.json` shows a second-check verdict, and the refuted section (or `final.json` refuted records) lists at least one item with a reason — if every finding passed unchanged, the second check did not run adversarially.
+7. **Diff review gate**: in a scratch CI job copied from `diff-review/examples/`, `build-packet.cjs` produces one prompt file and `gate.cjs` (invoked per `DIFF-REVIEW.md`, with the agent's JSON object and CI variables set) exits 0, writes a merge request comment artifact and SARIF, and a baseline-listed finding in the changed files is not re-reported.
+8. **Read-only enforced**: reviewer agents in the transcript used no write/execute tools on the target repo; the only writes are in `<out>`.
