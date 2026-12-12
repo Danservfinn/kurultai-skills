@@ -1,0 +1,13 @@
+{
+  "slug": "prompt-injection-guard-integration",
+  "source": "github",
+  "source_ref": "seojoonkim/prompt-guard",
+  "source_repo": "seojoonkim/prompt-guard",
+  "source_url": "https://github.com/seojoonkim/prompt-guard",
+  "extracted_at": "2026-12-12T18:01:11.516560",
+  "run_id": "20261212-1800",
+  "confidence": 0.8,
+  "category": "agent-security",
+  "pipeline_version": "1.0",
+  "generator_model": "zai:glm-5.2"
+}
