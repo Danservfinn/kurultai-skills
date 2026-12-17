@@ -26,7 +26,7 @@ Create comprehensive implementation plans using plan mode with task breakdown, d
 
 ## Process Guard
 
-**Before dispatching agents**, run: `pgrep -fc "claude.*--disallowedTools"`. If count > 50, run `pkill -f "claude.*--disallowedTools"` first. This prevents orphaned subagent accumulation from causing ENFILE (file table overflow).
+Use delegation only when explicitly requested. Otherwise work locally and preserve any independent review requirement. Before dispatch, check active worker capacity. Above 50 matching workers, defer new launches and continue local work. Reclaim only verified orphan processes owned by this run and within its authority. Never terminate unrelated sessions by a broad name match.
 
 ## Quick Start
 
@@ -208,82 +208,11 @@ plan_manifest:
 
 ---
 
-## Pre-Flight Confirmation
+## Scope and approval
 
-Before entering plan mode, present confirmation based on complexity:
+Identify the requested plan, dependencies, acceptance evidence and any authorized implementation. Start planning directly. Use complexity and risk to select review depth. Preserve the required risk checks, manifest validation, architecture decision record (ADR) and plan approval gates. Use team deliberation only with explicit delegation authority. Complete local analysis while any required independent sign-off is pending.
 
-**Simple Plan** (3-5 tasks, single file/component):
-```
-[⚠] Entering Plan Mode
-
-I'll create an implementation plan for: [brief description]
-
-Estimated tasks: 3-5
-Estimated phases: 1-2
-Complexity: Low
-
-Press Enter to continue or Ctrl+C to cancel.
-```
-
-**Moderate Plan** (6-15 tasks, multiple files):
-```
-[⚠⚠] Entering Plan Mode
-
-I'll create an implementation plan for: [brief description]
-
-Estimated tasks: 6-15
-Estimated phases: 2-4
-Complexity: Medium
-Integration points: [list]
-
-Type 'yes' to continue or 'no' to cancel.
-```
-
-**Complex Plan** (15+ tasks, cross-cutting concerns):
-```
-[⚠⚠⚠] Entering Plan Mode - COMPLEX WORK
-
-I'll create an implementation plan for: [brief description]
-
-Estimated tasks: 15+
-Estimated phases: 4-8
-Complexity: High (score: [N])
-
-Areas affected:
-- [Component 1]
-- [Component 2]
-- [Database/API/etc.]
-
-Planning options:
-1. Fast plan (5-10 min) - Single-agent analysis
-2. Validated plan (8-15 min) - Multi-agent architecture deliberation
-   Agents will debate the architecture approach before task breakdown.
-   Produces an Architecture Decision Record (ADR) as plan appendix.
-
-I recommend option 2 for this level of complexity.
-
-Type '1' for fast, '2' for validated, or 'no' to cancel.
-```
-
-**Auto-Validated** (triggers detected: compliance, financial, security, migration):
-```
-[⚠⚠⚠] Entering Plan Mode - HIGH-STAKES WORK
-
-I'll create an implementation plan for: [brief description]
-
-Detected: [HIPAA compliance / financial transactions / security-critical / data migration]
-
-This project has high-risk characteristics. I strongly recommend
-validated planning with golden-horde deliberation:
-- [Domain specialist 1] validates [concern 1]
-- [Domain specialist 2] validates [concern 2]
-- Architecture Decision Record (ADR) produced before task breakdown
-
-Estimated time: 10-15 minutes
-Alternative: Fast plan in 5 minutes (you validate architecture yourself)
-
-Type 'validated' to proceed with deliberation, 'fast' for single-agent, or 'no' to cancel.
-```
+Resolve routine questions from the checkout. Ask only about decisions that change the objective, trade-offs, budget or authority. Apply existing decisions within their scope. For a plan-only request, deliver the approved plan and stop. When execution was requested, continue after the applicable approvals without a second handoff question.
 
 ## The Horde Plan Workflow
 
@@ -311,19 +240,7 @@ Before writing the plan, understand what needs to be built:
 1. **Identify the core requirement** - What is being built?
 2. **Gather context** - Read relevant files, understand existing patterns
 3. **Identify constraints** - Technology choices, time constraints, dependencies
-4. **Ask clarifying questions** if requirements are ambiguous
-
-**Clarification Questions Template:**
-```
-Before I create the plan, I need to understand:
-
-1. **Scope**: Should this include [X feature] or just [Y core]?
-2. **Integration**: Does this need to integrate with [existing system]?
-3. **Priority**: Is [feature A] more important than [feature B]?
-4. **Constraints**: Any specific technologies or patterns to follow?
-
-You can answer now or I'll make reasonable assumptions.
-```
+4. **Define acceptance.** Map outputs to observable exit criteria. Record assumptions and unresolved decisions.
 
 ### Phase 2.5: Complexity Scoring & Pre-Planning Deliberation (NEW)
 
@@ -639,7 +556,7 @@ TaskCreate(
 Create the plan document following the **Plan Output Contract** above. The document MUST be parseable by horde-implement's Plan Parser.
 
 **Plan Template:**
-```markdown
+````markdown
 ---
 plan_manifest:
   version: "1.0"
@@ -790,7 +707,7 @@ Phase 0 (Setup)
 - [ ] Ready for execution via horde-implement
 
 **Ready to proceed?** Use ExitPlanMode to approve.
-```
+````
 
 **Save location:** `docs/plans/YYYY-MM-DD-[feature-name].md`
 
@@ -816,14 +733,14 @@ Plan complete! Here's what I'll build:
 3. Each task will have review gates before proceeding
 4. Progress tracked via TaskList throughout
 
-Shall I proceed with execution?
+[Continue if execution is authorized. Otherwise deliver the plan.]
 ```
 
 ### Phase 6.5: Save Plan to Disk (NEW)
 
 After user approval (when ExitPlanMode returns successfully), **automatically save the plan** to disk using the Write tool:
 
-```
+````
 [After ExitPlanMode approval — saving plan to disk...]
 
 **Step 1:** Ensure docs/plans/ directory exists
@@ -842,7 +759,7 @@ Use Write tool with:
 
 **Step 4:** Confirm save
 Plan saved to: docs/plans/YYYY-MM-DD-[plan-name].md
-```
+````
 
 **Critical:** This file write happens IMMEDIATELY after ExitPlanMode approval, before any execution begins. The saved file becomes the source of truth for horde-implement Path B execution.
 
@@ -919,10 +836,7 @@ horde-implement will:
 
 ### Fallback
 
-If horde-implement is not available or invocation fails:
-1. Present the plan document path to the user
-2. Suggest: "Run `/implement docs/plans/YYYY-MM-DD-[feature].md` in a new session"
-3. Plan is self-contained — YAML frontmatter is optional (horde-implement falls back to markdown parsing)
+If the executor is unavailable, retain the saved plan and task IDs. For approved implementation, follow the phase order and all gate checks locally. Record any unverified dependency. Preserve the Markdown fallback when the YAML manifest is missing.
 
 ## Task Domain Routing
 
@@ -971,7 +885,7 @@ Before exiting plan mode, verify against the **Plan Output Contract**:
 
 ### Pattern 1: CRUD Feature
 
-```markdown
+````markdown
 ## Phase 1: Database Schema
 **Duration**: 30-60 minutes
 **Dependencies**: None
@@ -1032,7 +946,7 @@ class User(Base):
 ### Exit Criteria Phase 4
 - [ ] All tests pass
 - [ ] Coverage >80%
-```
+````
 
 ### Pattern 2: Infrastructure Work
 
@@ -1116,7 +1030,7 @@ class User(Base):
 
 **Claude:**
 
-```
+````
 I'm using horde-plan to create an implementation plan.
 
 [⚠⚠] Entering Plan Mode
@@ -1134,13 +1048,9 @@ Integration points:
 - Profile API endpoints
 - Avatar upload UI
 
-Planning options:
-1. Fast plan (5-10 min) - Single-agent analysis
-2. Validated plan (8-15 min) - Multi-agent architecture deliberation
+Planning path selected from scope and authority.
 
-Type '1' for fast, '2' for validated, or 'no' to cancel.
-
-[User: 1]
+[Local analysis, no team requested]
 
 ---
 plan_manifest:
@@ -1538,8 +1448,8 @@ Handing off to horde-implement (Path B: Execute)...
 **Tasks:** 14 (code_write: 8, bash: 3, verify: 2, config: 1)
 **Task transfer:** 14 TaskCreate IDs transferred
 
-Shall I proceed with execution?
-```
+[Continue if execution is authorized. Otherwise deliver the plan.]
+````
 
 ## Red Flags
 
@@ -1559,7 +1469,7 @@ Shall I proceed with execution?
 - Specify exact file paths
 - Include testing in every plan
 - **Save the plan to disk** using Write tool after ExitPlanMode approval
-- Hand off to horde-implement
+- Hand off to horde-implement when implementation is authorized.
 
 ## Plan Revision Workflow
 

@@ -11,31 +11,9 @@ Execute plan by dispatching fresh subagent per task, with multi-stage review aft
 
 ## When to Use
 
-```dot
-digraph when_to_use {
-    "Have implementation plan?" [shape=diamond];
-    "Tasks mostly independent?" [shape=diamond];
-    "Stay in this session?" [shape=diamond];
-    "subagent-driven-development" [shape=box];
-    "executing-plans" [shape=box];
-    "Manual execution or brainstorm first" [shape=box];
+Use this workflow for explicitly delegated implementation with independent tasks. For ordinary execution use `executing-plans` in this session. Keep any mandatory independent sign-off open until a qualified reviewer verifies the result.
 
-    "Have implementation plan?" -> "Tasks mostly independent?" [label="yes"];
-    "Have implementation plan?" -> "Manual execution or brainstorm first" [label="no"];
-    "Tasks mostly independent?" -> "Stay in this session?" [label="yes"];
-    "Tasks mostly independent?" -> "Manual execution or brainstorm first" [label="no - tightly coupled"];
-    "Stay in this session?" -> "subagent-driven-development" [label="yes"];
-    "Stay in this session?" -> "executing-plans" [label="no - parallel session"];
-}
-```
-
-**vs. Executing Plans (parallel session):**
-- Same session (no context switch)
-- Fresh subagent per task (no context pollution)
-- Domain-specialist reviewers (not generic)
-- Independent test verification (not self-reported)
-- Systematic failure recovery (root cause analysis)
-- Faster iteration (no human-in-loop between tasks)
+Assign each worker the full task text, owned paths, interfaces, dependencies and acceptance checks. Preserve this workflow’s review order. Check the actual diff and behavior after every correction. Continue through the requested tasks and verify the integrated result. Commit only within explicit authority. Examples below assume that authority where commits appear.
 
 ## The Enhanced Process
 
@@ -48,7 +26,7 @@ digraph process {
         "Dispatch implementer subagent (./implementer-prompt.md)" [shape=box];
         "Implementer subagent asks questions?" [shape=diamond];
         "Answer questions, provide context" [shape=box];
-        "Implementer implements, tests, commits, self-reviews" [shape=box];
+        "Implementer implements, tests, self-reviews" [shape=box];
         "Dispatch verification subagent (./verification-prompt.md)" [shape=box];
         "Verification subagent confirms tests pass?" [shape=diamond];
         "Implementer fixes test issues" [shape=box];
@@ -73,8 +51,8 @@ digraph process {
     "Dispatch implementer subagent (./implementer-prompt.md)" -> "Implementer subagent asks questions?";
     "Implementer subagent asks questions?" -> "Answer questions, provide context" [label="yes"];
     "Answer questions, provide context" -> "Dispatch implementer subagent (./implementer-prompt.md)";
-    "Implementer subagent asks questions?" -> "Implementer implements, tests, commits, self-reviews" [label="no"];
-    "Implementer implements, tests, commits, self-reviews" -> "Dispatch verification subagent (./verification-prompt.md)";
+    "Implementer subagent asks questions?" -> "Implementer implements, tests, self-reviews" [label="no"];
+    "Implementer implements, tests, self-reviews" -> "Dispatch verification subagent (./verification-prompt.md)";
     "Dispatch verification subagent (./verification-prompt.md)" -> "Verification subagent confirms tests pass?";
     "Verification subagent confirms tests pass?" -> "Implementer fixes test issues" [label="no"];
     "Implementer fixes test issues" -> "Dispatch verification subagent (./verification-prompt.md)" [label="re-verify"];

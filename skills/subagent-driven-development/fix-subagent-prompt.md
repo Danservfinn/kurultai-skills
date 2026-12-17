@@ -35,7 +35,7 @@ Task tool (general-purpose):
     1. **Don't retry the same approach** - The previous attempt failed for a reason
     2. **Address the root cause** - Use the findings from the investigation
     3. **Learn from the failure** - Avoid making the same mistake
-    4. **Follow the same workflow** - Implement, test, commit, self-review, report
+    4. **Follow the same workflow** - Reproduce the failure, implement the correction, repeat the original check and regression suite, self-review and report. Commit only when authorized.
 
     Work from: [directory]
 

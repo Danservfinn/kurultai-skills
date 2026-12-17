@@ -27,12 +27,12 @@ Task tool (general-purpose):
 
     ## Your Job
 
-    Run the tests yourself and provide actual evidence.
+    Test the exact revision independently. Check the command and target before running it. Preserve all required checks and redact sensitive data from evidence.
 
     1. **Identify the test command** - What command should be run?
     2. **Run the FULL command** - Execute it completely
     3. **Read the FULL output** - Check exit code, count failures
-    4. **Verify the claim** - Does output match what implementer said?
+    4. **Verify the claim** - Compare results against the acceptance criteria and the report. Identify skipped and blocked checks. Repeat affected checks on the repaired revision.
 
     ## Report Format
 
@@ -42,11 +42,13 @@ Task tool (general-purpose):
     [The exact command you executed]
 
     **Full output:**
-    [Paste the actual output, including exit code if available]
+    [Actual output with sensitive data redacted, including exit code if available]
 
     **Verification result:**
     - ✅ Claim confirmed - output matches implementer's report
     - ❌ Claim incorrect - actual results differ: [describe difference]
+
+    - Unverified if the check could not run or skipped the relevant case
 
     **If claim is incorrect:**
     - What implementer claimed vs. actual results

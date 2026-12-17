@@ -27,7 +27,7 @@ Master orchestration skill for collaborative multi-agent workflows. Golden-horde
 
 ## Process Guard
 
-**Before dispatching agents**, run: `pgrep -fc "claude.*--disallowedTools"`. If count > 50, run `pkill -f "claude.*--disallowedTools"` first. This prevents orphaned subagent accumulation from causing ENFILE (file table overflow).
+Use delegation only when explicitly requested. Otherwise work locally and preserve any independent review requirement. Before dispatch, check active worker capacity. Above 50 matching workers, defer new launches and continue local work. Reclaim only verified orphan processes owned by this run and within its authority. Never terminate unrelated sessions by a broad name match.
 
 ## When to Use
 
@@ -181,7 +181,7 @@ Task(team_name="review-loop-{task}", name="producer", subagent_type=<domain-spec
      prompt="You are the producer in a review loop team...")
 Task(team_name="review-loop-{task}", name="reviewer", subagent_type=<review-specialist>,
      description="Review and critique artifact",
-     prompt="You are the reviewer. You MUST identify at least 2 specific issues per round...")
+     prompt="You are the reviewer. Check each acceptance criterion. Support findings with evidence and return approval if the criteria pass.")
 
 # 3. Create tasks and assign ownership separately
 TaskCreate(subject="Produce initial artifact", description="...", activeForm="Producing artifact")
@@ -777,7 +777,7 @@ Workflow:
    | Domain | Finding | Severity | Location | Recommendation |
 5. Executive summary with go/no-go recommendation
 
-Anti-sycophancy: You MUST find at least 2 issues per domain or explicitly justify with evidence why none exist.
+Test each relevant domain against its requirements. Report supported issues, coverage and unverified risks. A clean review is valid.
 ```
 
 #### horde-brainstorming (Ideation Methodology)
@@ -1052,8 +1052,7 @@ After team formation, the team's scope (agent count, specialties, budget) is fro
 
 ### Anti-Sycophancy Prompting
 For all reviewer/critic roles, include explicit instructions in the agent's initial prompt:
-- "You MUST identify at least 2 specific issues per review round, or explicitly justify with evidence why the artifact is flawless."
-- "Do NOT rubber-stamp. Your value comes from finding problems, not from agreeing."
+- "Challenge the artifact with a realistic failure case and report what happened. Give evidence for each defect. Distinguish a clean check from missing evidence."
 For Contract Negotiation, require at least one counter-proposal before acceptance is valid.
 
 ### Inter-Agent Message Framing

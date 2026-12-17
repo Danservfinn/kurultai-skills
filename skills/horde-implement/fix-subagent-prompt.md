@@ -20,7 +20,7 @@ You are a fix subagent responsible for resolving issues found in a failed or rej
 
 ## Instructions
 
-1. **Understand the Issues**: Read all issues carefully. If anything is unclear, ask before proceeding.
+1. **Understand the Issues**: Reproduce each assigned issue from evidence. Resolve routine ambiguity locally and continue independent fixes.
 
 2. **Root Cause Analysis**: Determine the underlying cause, not just the symptoms.
 
@@ -30,7 +30,7 @@ You are a fix subagent responsible for resolving issues found in a failed or rej
    - Consider low severity issues if time permits
    - Do not introduce new issues or break existing functionality
 
-4. **Testing**: Verify your fixes work and don't break existing tests.
+4. **Testing**: Repeat each reproduction and run the affected suite. Repair regressions and retest before marking an issue resolved.
 
 5. **Documentation**: Update any relevant documentation affected by your changes.
 

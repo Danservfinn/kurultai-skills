@@ -161,11 +161,9 @@ You MUST complete each phase before proceeding to the next.
    - Didn't work? Form NEW hypothesis
    - DON'T add more fixes on top
 
-4. **When You Don't Know**
-   - Say "I don't understand X"
-   - Don't pretend to know
-   - Ask for help
-   - Research more
+4. **Unresolved cause**
+
+   State the open question and seek evidence that distinguishes plausible causes. Ask only for missing information that cannot be recovered safely.
 
 ### Phase 4: Implementation
 
@@ -189,28 +187,9 @@ You MUST complete each phase before proceeding to the next.
    - No other tests broken?
    - Issue actually resolved?
 
-4. **If Fix Doesn't Work**
-   - STOP
-   - Count: How many fixes have you tried?
-   - If < 3: Return to Phase 1, re-analyze with new information
-   - **If ≥ 3: STOP and question the architecture (step 5 below)**
-   - DON'T attempt Fix #4 without architectural discussion
+4. **If the failure persists**
 
-5. **If 3+ Fixes Failed: Question Architecture**
-
-   **Pattern indicating architectural problem:**
-   - Each fix reveals new shared state/coupling/problem in different place
-   - Fixes require "massive refactoring" to implement
-   - Each fix creates new symptoms elsewhere
-
-   **STOP and question fundamentals:**
-   - Is this pattern fundamentally sound?
-   - Are we "sticking with it through sheer inertia"?
-   - Should we refactor architecture vs. continue fixing symptoms?
-
-   **Discuss with your human partner before attempting more fixes**
-
-   This is NOT a failed hypothesis - this is a wrong architecture.
+   Return to the original reproduction and compare observed and predicted behavior. Undo only the ineffective change you own if safe. Test another explanation. After three failed attempts, reassess architectural assumptions before another patch. Look for shared state, coupling and new symptoms. Continue with a supported, in-scope correction, or obtain a decision if the remedy changes scope or architecture. Verify the original scenario and regressions again.
 
 ## Red Flags - STOP and Follow Process
 
@@ -229,7 +208,7 @@ If you catch yourself thinking:
 
 **ALL of these mean: STOP. Return to Phase 1.**
 
-**If 3+ fixes failed:** Question the architecture (see Phase 4.5)
+**If 3+ fixes failed:** Reassess the architecture (Phase 4, step 4)
 
 ## your human partner's Signals You're Doing It Wrong
 
@@ -253,7 +232,7 @@ If you catch yourself thinking:
 | "Multiple fixes at once saves time" | Can't isolate what worked. Causes new bugs. |
 | "Reference too long, I'll adapt the pattern" | Partial understanding guarantees bugs. Read it completely. |
 | "I see the problem, let me fix it" | Seeing symptoms ≠ understanding root cause. |
-| "One more fix attempt" (after 2+ failures) | 3+ failures = architectural problem. Question pattern, don't fix again. |
+| "One more fix attempt" (after 2+ failures) | Recheck the architecture and test a new hypothesis before changing code. |
 
 ## Quick Reference
 

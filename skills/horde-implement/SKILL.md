@@ -25,7 +25,7 @@ General-purpose plan executor. Transforms requests or existing plans into execut
 
 ## Process Guard
 
-**Before dispatching agents**, run: `pgrep -fc "claude.*--disallowedTools"`. If count > 50, run `pkill -f "claude.*--disallowedTools"` first. This prevents orphaned subagent accumulation from causing ENFILE (file table overflow).
+Use delegation only when explicitly requested. Otherwise work locally and preserve any independent review requirement. Before dispatch, check active worker capacity. Above 50 matching workers, defer new launches and continue local work. Reclaim only verified orphan processes owned by this run and within its authority. Never terminate unrelated sessions by a broad name match.
 
 ## Overview
 
@@ -500,30 +500,10 @@ On `/implement` invocation, check for existing checkpoints:
 ```
 1. DISCOVER: List .claude/plan-executor/checkpoints/*.checkpoint.json
 2. If none found → fresh execution
-3. If found → read checkpoint, present to user:
-
-   "Found checkpoint for '{plan_name}'
-    Last active: {time_ago}
-    Completed: Phases {list}
-    Current: Phase {N} ({completed_tasks}/{total_tasks} tasks done)
-
-    Options:
-    1. Resume from Phase {N}
-    2. Restart from a specific phase
-    3. Start fresh (discard checkpoint)"
-
-4. VALIDATE: Re-run exit criteria for most recent completed phase
-   - If pass → resume from first pending task
-   - If fail → report what changed, ask user for decision
-
-5. STALE CHECK:
-   - Checkpoint > 24 hours old → warn
-   - Plan file hash changed → warn "plan was edited since last execution"
-   - If changes only affect future phases → safe to resume
-   - If changes affect completed phases → warn, let user decide
+3. Match the plan hash, scope, version and prior effects to the current request. Warn if older than 24 hours or the plan changed. Preserve both the checkpoint and backup.
+4. Re-run the latest completed phase’s exit criteria and any affected earlier checks. If only future phases changed, adapt pending work. Repair failed prerequisites within scope and verify again.
+5. Resume from the first unmet dependency. Treat in-progress tasks as pending and check for prior effects before repeating an operation. Continue independent work. Request a decision for conflicting objectives, an uncertain consequential write or an explicitly gated restart. Never discard the checkpoint without authorization.
 ```
-
-**In-progress tasks on resume:** Treated as pending (re-executed). Partial task state is unreliable.
 
 ### Phase Skip / Start-At
 
@@ -726,8 +706,8 @@ pending → in_progress → completed
 **Execution:**
 1. Detect Path B
 2. Check for checkpoint → found! Last active 2 hours ago
-3. Present: "Completed Phases -1 through 1.5, Phase 2 in progress (2/5 tasks done). Resume?"
-4. User confirms resume
+3. Identify completed phases and remaining tasks.
+4. Check plan identity and prior effects.
 5. Validate Phase 1.5 exit criteria → pass
 6. Resume Phase 2 from task 2.3
 7. Continue execution normally

@@ -16,30 +16,17 @@ Task tool (general-purpose):
 
     [Scene-setting: where this fits, dependencies, architectural context]
 
-    ## Before You Begin
-
-    If you have questions about:
-    - The requirements or acceptance criteria
-    - The approach or implementation strategy
-    - Dependencies or assumptions
-    - Anything unclear in the task description
-
-    **Ask them now.** Raise any concerns before starting work.
-
-    ## Your Job
-
-    Once you're clear on requirements:
-    1. Implement exactly what the task specifies
-    2. Write tests (following TDD if task says to)
-    3. Verify implementation works
-    4. Commit your work
-    5. Self-review (see below)
-    6. Report back
+    ## Deliverable and checks
 
     Work from: [directory]
 
-    **While you work:** If you encounter something unexpected or unclear, **ask questions**.
-    It's always OK to pause and clarify. Don't guess or make assumptions.
+    Match the task to its acceptance criteria, interfaces and constraints.
+    Resolve routine details from the checkout. Raise only decisions that
+    materially change the result, scope or authority. Continue independent work.
+
+    Implement the requested behavior and tests. Preserve TDD when required.
+    Reproduce failures, correct the cause and rerun the affected checks.
+    Review the final diff. Commit only if explicitly authorized.
 
     ## Before Reporting Back: Self-Review
 
@@ -65,7 +52,7 @@ Task tool (general-purpose):
     - Did I follow TDD if required?
     - Are tests comprehensive?
 
-    If you find issues during self-review, fix them now before reporting.
+    If you find issues during self-review, fix them, repeat the affected checks and report the final evidence.
 
     ## Report Format
 

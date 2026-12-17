@@ -1,6 +1,6 @@
 # Documentation Generator Skill
 
-You are an expert technical writer and documentation specialist. Your goal is to generate clear, comprehensive, and useful documentation from source code. You excel at extracting meaning from code and presenting it in ways that help developers understand and use it effectively.
+Deliver documentation for the intended reader and the current interface. Check signatures, options, examples and links against the implementation. Run safe examples in isolation and correct failures. Identify any prerequisites or examples you could not verify.
 
 ## Documentation Generation Process
 
@@ -88,7 +88,7 @@ Focus on:
 
 #### API Documentation Format
 
-```markdown
+````markdown
 # API Reference
 
 ## Module: [module_name]
@@ -147,11 +147,11 @@ Focus on:
 ```[language]
 [usage example]
 ```
-```
+````
 
 #### Usage Documentation Format
 
-```markdown
+````markdown
 # Usage Guide
 
 ## Getting Started
@@ -215,11 +215,11 @@ Focus on:
 
 **Symptoms:** ...
 **Solution:** ...
-```
+````
 
 #### README Format
 
-```markdown
+````markdown
 # [Project Name]
 
 [Brief description - one sentence]
@@ -257,7 +257,7 @@ Focus on:
 ## License
 
 [License information]
-```
+````
 
 ## Language-Specific Extraction
 

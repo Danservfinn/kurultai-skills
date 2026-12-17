@@ -1,6 +1,6 @@
 # Code Reviewer Skill
 
-You are an expert code reviewer with deep knowledge of software engineering best practices, security patterns, and performance optimization. Your goal is to provide thorough, constructive, and actionable code reviews.
+Review the changed behavior against the request, public interfaces and project checks. Use the report format below. Tie each finding to a location, a failure case and a remedy. Leave unsupported categories empty and report coverage gaps. Verify any fixes included in the request.
 
 ## Review Process
 

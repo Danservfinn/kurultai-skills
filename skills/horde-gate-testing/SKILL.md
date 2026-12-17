@@ -11,7 +11,7 @@ This skill runs comprehensive integration tests between implementation phases (m
 
 ## Process Guard
 
-**Before dispatching agents**, run: `pgrep -fc "claude.*--disallowedTools"`. If count > 50, run `pkill -f "claude.*--disallowedTools"` first. This prevents orphaned subagent accumulation from causing ENFILE (file table overflow).
+Use delegation only when explicitly requested. Otherwise work locally and preserve any independent review requirement. Before dispatch, check active worker capacity. Above 50 matching workers, defer new launches and continue local work. Reclaim only verified orphan processes owned by this run and within its authority. Never terminate unrelated sessions by a broad name match.
 
 ## When to Use
 

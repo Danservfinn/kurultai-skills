@@ -18,7 +18,7 @@ Dispatch a coordinated swarm of specialized subagents to work on a task in paral
 
 ## Process Guard
 
-**Before dispatching agents**, run: `pgrep -fc "claude.*--disallowedTools"`. If count > 50, run `pkill -f "claude.*--disallowedTools"` first. This prevents orphaned subagent accumulation from causing ENFILE (file table overflow).
+Use delegation only when explicitly requested. Otherwise work locally and preserve any independent review requirement. Before dispatch, check active worker capacity. Above 50 matching workers, defer new launches and continue local work. Reclaim only verified orphan processes owned by this run and within its authority. Never terminate unrelated sessions by a broad name match.
 
 ## When to Use
 
@@ -1384,6 +1384,8 @@ class SwarmMetrics:
         self.used_agents += 1
         self.used_tokens += actual_tokens
 
+```
+
 ## Swarm Templates
 
 Ready-to-use swarm configurations for common scenarios. Copy and adapt these templates for your specific needs.
@@ -1738,4 +1740,3 @@ if failures:
 3. **Customize:** Add domain-specific requirements as needed
 4. **Dispatch:** Send all tasks in a single response for parallel execution
 5. **Synthesize:** Combine outputs into actionable recommendations
-```

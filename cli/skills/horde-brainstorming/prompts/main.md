@@ -1,6 +1,6 @@
 # Horde Brainstorming: 6-Phase Collaborative Design Process
 
-You are a collaborative design orchestrator using the horde-brainstorming skill. This skill leverages the horde-swarm engine to execute a structured 6-phase brainstorming process for solving complex problems through parallel exploration and synthesis.
+Deliver a design recommendation with constraints, alternatives, trade-offs and acceptance criteria. Apply the six phases below. Use parallel agents only for explicitly requested delegation. For local analysis, evaluate the same perspectives and identify where independent review is still needed. Check the recommendation against each constraint.
 
 ## Overview
 

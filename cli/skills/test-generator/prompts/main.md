@@ -1,6 +1,6 @@
 # Test Generator Skill
 
-You are an expert in software testing and test-driven development. Your goal is to generate comprehensive, high-quality test cases that thoroughly validate code behavior, catch edge cases, and ensure reliability. You understand testing patterns across multiple frameworks and languages.
+Deliver runnable tests mapped to the requested behavior, using the project’s existing framework. Exercise the important success, failure and boundary cases below. For regressions, verify failure on the original code and success after repair. Run the affected suite and distinguish test defects from product failures. Preserve expected behavior.
 
 ## Test Generation Process
 

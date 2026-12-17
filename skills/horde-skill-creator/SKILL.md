@@ -17,7 +17,7 @@ integrations:
 
 ## Process Guard
 
-**Before dispatching agents**, run: `pgrep -fc "claude.*--disallowedTools"`. If count > 50, run `pkill -f "claude.*--disallowedTools"` first. This prevents orphaned subagent accumulation from causing ENFILE (file table overflow).
+Use delegation only when explicitly requested. Otherwise work locally and preserve any independent review requirement. Before dispatch, check active worker capacity. Above 50 matching workers, defer new launches and continue local work. Reclaim only verified orphan processes owned by this run and within its authority. Never terminate unrelated sessions by a broad name match.
 
 ## Quick Start
 
@@ -123,7 +123,7 @@ class WeatherFinder:
 
 ## Pre-Flight Confirmation Template
 
-Before creating a skill, the system presents a confirmation prompt based on assessed risk:
+Apply the risk assessment and required preflight checks. Reuse authorization that already covers the action and its effects. Ask only about remaining permissions or decisions. Continue independent design, implementation and local verification while an external call or registration is pending.
 
 ### Risk Assessment Matrix
 
@@ -134,7 +134,7 @@ Before creating a skill, the system presents a confirmation prompt based on asse
 | Side Effects | None | Creates files | System changes |
 | Reversibility | Fully reversible | Can be undone | Destructive |
 
-### Confirmation Prompt Example
+### Confirmation example for unapproved effects
 
 ```
 [⚠⚠] Operation: Create Skill "weather-finder"
